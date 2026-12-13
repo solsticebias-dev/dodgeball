@@ -1,4 +1,4 @@
-# Récré Duel (nom provisoire, à rendre original)
+﻿# Dodgeball : Camp contre Camp
 
 ## But
 Jeu 2D de balle au prisonnier : deux camps séparés par une ligne. Deux joueurs en réseau local dirigent chacun un camp, avec des coéquipiers tenus par l'ordinateur.
