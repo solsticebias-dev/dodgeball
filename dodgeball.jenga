@@ -1,0 +1,48 @@
+﻿#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# Dodgeball : workspace Jenga avec deux projets :
+#   regles : la logique du jeu (bibliotheque statique, sans fenetre ni son ni reseau)
+#   tests  : le test console des 10 etapes (depend de regles)
+# Le reglage du compilateur est lu dans le moteur Nkentseu place a cote de ce
+# depot (..\Nkentseu) : le moteur n'est pas copie dans le depot.
+
+from Jenga import *
+
+useconfig("../Nkentseu/config/toolchain.jenga")
+
+TC_WINDOWS = "nk-windows-clang-mingw"
+
+with workspace("Dodgeball", location="."):
+    nkentseutoolchain()
+    configurations(["Debug", "Release"])
+    startproject("tests")
+
+    with project("regles"):
+        staticlib()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["regles/**.cpp"])
+        includedirs(["regles"])
+        objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        targetdir("%{wks.location}/Build/Lib/%{cfg.buildcfg}-%{cfg.system}")
+        with filter("system:Windows"):
+            usetoolchain(TC_WINDOWS)
+        with filter("system:Linux"):
+            usetoolchain("clang-native")
+
+    with project("tests"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["tests/**.cpp"])
+        includedirs(["regles"])
+        dependson(["regles"])
+        links(["regles"])
+        objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        with filter("system:Windows"):
+            usetoolchain(TC_WINDOWS)
+        with filter("system:Linux"):
+            usetoolchain("clang-native")
