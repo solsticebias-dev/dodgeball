@@ -15,8 +15,8 @@
     "reportUndefinedVariable": "warning",
     "reportWildcardImportFromLibrary": "none",
     "extraPaths": [
-        "C:/Users/ASUS/OneDrive/Desktop/Jenga",
-        ".jenga/typings"
+        "C:/Users/anais/OneDrive/Desktop/Jenga",
+        ".jenga-typings"
     ],
-    "_jengaIdeConfigVersion": "0b1fc83d86545ba9"
+    "_jengaIdeConfigVersion": "07403102a24fc2b4"
 }
