@@ -1,4 +1,6 @@
 *.exe
 *.obj
 Build/
-.jenga/
+.jenga/.jenga-typings/
+__pycache__/
+*.pyc
