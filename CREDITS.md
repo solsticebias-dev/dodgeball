@@ -6,3 +6,6 @@
 
 ## Images, sons, polices
 - Aucun élément externe pour l'instant. Cette section sera complétée avec la source et la licence de chaque élément.
+- ecran/Terrain.h : premier jet rédigé avec 
+
+l'aide de l'assistant Claude (Anthropic), relu et adapté par Marie Reine.
