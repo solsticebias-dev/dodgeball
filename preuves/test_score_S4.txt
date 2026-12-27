@@ -1,0 +1,1 @@
+﻿Code de sortie du test avant d'ecrire la regle : 25 (verification 25 : Score(A) == 3). Apres la regle : 0.

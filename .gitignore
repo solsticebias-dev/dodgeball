@@ -4,3 +4,4 @@ Build/
 .jenga/.jenga-typings/
 __pycache__/
 *.pyc
+.jenga/

@@ -1,9 +1,12 @@
-#include "Regles.h"
+﻿#include "Regles.h"
 
 namespace recre
 {
     Partie::Partie() : mPossesseur(Camp::A), mTemps(0)
     {
+        mScore[0] = 0;
+        mScore[1] = 0;
+
         // Camp A : indices 0 a 2. Camp B : indices 3 a 5.
         Creer(Genre::Joueur, Camp::A);
         Creer(Genre::Coequipier, Camp::A);
@@ -91,6 +94,25 @@ namespace recre
         return true;
     }
 
+    // Une touche : la cible part en prison, le lanceur marque un point,
+    // et un prisonnier du camp du lanceur est libere.
+    void Partie::Toucher(Camp lanceur, Acteur& cible)
+    {
+        cible.etat = Etat::EnPrison;
+        ++mScore[(int)lanceur];
+
+        for (int i = 0; i < NB_MAX_ACTEURS; ++i)
+        {
+            Acteur& a = mActeurs[i];
+            if (a.actif && a.genre != Genre::Ballon
+                && a.camp == lanceur && a.etat == Etat::EnPrison)
+            {
+                a.etat = Etat::Libre;
+                break;
+            }
+        }
+    }
+
     void Partie::Pas(bool cibleRattrape)
     {
         ++mTemps;
@@ -98,11 +120,13 @@ namespace recre
         {
             if (mActeurs[i].actif && mActeurs[i].genre == Genre::Ballon)
             {
+                const Camp lanceur = mActeurs[i].camp;
                 Acteur& cible = mActeurs[mActeurs[i].cible];
+                const Camp campCible = cible.camp;
                 if (!cibleRattrape)
-                    cible.etat = Etat::EnPrison;   // touche sans rattraper
-                mPossesseur = cible.camp;          // le camp vise recupere le ballon
-                Detruire(i);                        // le ballon disparait
+                    Toucher(lanceur, cible);
+                mPossesseur = campCible;    // le camp vise recupere le ballon
+                Detruire(i);                // le ballon disparait
                 return;
             }
         }

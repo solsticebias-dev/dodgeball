@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 // Logique du jeu : aucune fenetre, aucun son, aucun reseau.
 // Pas de bibliotheque standard : tableaux fixes uniquement.
@@ -40,14 +40,17 @@ namespace recre
         bool  BallonEnVol() const;
         int   NbActeursActifs() const;
         int   Temps() const { return mTemps; }
+        int   Score(Camp c) const { return mScore[(int)c]; }
         const Acteur& Get(int i) const { return mActeurs[i]; }
 
     private:
         int  Creer(Genre genre, Camp camp);
         void Detruire(int i);
+        void Toucher(Camp lanceur, Acteur& cible);
 
         Acteur mActeurs[NB_MAX_ACTEURS];
         Camp   mPossesseur;
         int    mTemps;
+        int    mScore[2];
     };
 }
