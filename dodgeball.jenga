@@ -1,8 +1,9 @@
 ﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Dodgeball : workspace Jenga avec deux projets :
-#   regles : la logique du jeu (bibliotheque statique, sans fenetre ni son ni reseau)
-#   tests  : le test console des 10 etapes (depend de regles)
+# Dodgeball : workspace Jenga avec trois projets :
+#   regles    : la logique du jeu (bibliotheque statique, sans fenetre ni son ni reseau)
+#   tests     : les tests console de la logique (depend de regles)
+#   tests_son : les tests console des reglages sonores et des meilleurs scores
 # Le reglage du compilateur est lu dans le moteur Nkentseu place a cote de ce
 # depot (..\Nkentseu) : le moteur n'est pas copie dans le depot.
 
@@ -40,6 +41,20 @@ with workspace("Dodgeball", location="."):
         includedirs(["regles"])
         dependson(["regles"])
         links(["regles"])
+        objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        with filter("system:Windows"):
+            usetoolchain(TC_WINDOWS)
+        with filter("system:Linux"):
+            usetoolchain("clang-native")
+
+    with project("tests_son"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["tests_son/**.cpp"])
+        includedirs(["son"])
         objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
         targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
         with filter("system:Windows"):
