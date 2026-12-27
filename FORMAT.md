@@ -15,3 +15,18 @@ Ce qu'elle ne conserve pas : les réglages (volume) et les meilleurs scores, qui
 
 Lecture : une version inconnue, un fichier tronqué ou une valeur hors limites sont refusés, et la partie en cours reste intacte (test dans tests/test_sauvegarde.cpp).
 Pour une future version 2, la lecture devra reconnaître le numéro 1 et le convertir.
+
+## Réglages sonores et meilleurs scores (version 1)
+
+Fichier de 14 octets : 4 d'en-tête puis 5 meilleurs scores sur 2 octets chacun.
+
+| Octets | Contenu |
+|---|---|
+| 0 | numéro de version |
+
+| 1 | volume, de 0 à 100 |
+| 2 | coupure du son (0 ou 1) |
+| 3 | nombre de meilleurs scores enregistrés (0 à 5) |
+| 4 à 13 | cinq scores sur 2 octets, petit-boutiste, du plus grand au plus petit |
+
+Lecture : version inconnue, fichier trop court, volume supérieur à 100 ou nombre de scores supérieur à 5 sont refusés et les réglages en cours restent intacts (tests_son/test_reglages.cpp).

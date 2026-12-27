@@ -9,3 +9,5 @@
 - ecran/Terrain.h : premier jet rédigé avec 
 
 l'aide de l'assistant Claude (Anthropic), relu et adapté par Marie Reine.
+
+- son/Reglages.h et tests_son/test_reglages.cpp : première version rédigée avec l'aide de l'assistant Claude (Anthropic), relue, exécutée et adaptée par Marie Reine.
