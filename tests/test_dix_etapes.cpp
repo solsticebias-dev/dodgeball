@@ -2,6 +2,8 @@
 
 using namespace recre;
 
+int TestSauvegarde();
+
 static int gNumero = 0;
 static int gPremierEchec = 0;
 
@@ -139,5 +141,6 @@ int main()
     TestLiberation();
     TestPrisonnierNonVisable();
 
+    Verifie(TestSauvegarde() == 0);
     return gPremierEchec;
 }

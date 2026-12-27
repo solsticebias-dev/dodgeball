@@ -7,6 +7,10 @@ namespace recre
 {
     constexpr int NB_MAX_ACTEURS = 16;
 
+    // Sauvegarde : 8 octets d'en-tete + 5 octets par acteur (voir FORMAT.md).
+    constexpr int VERSION_SAUVEGARDE = 1;
+    constexpr int TAILLE_SAUVEGARDE  = 8 + NB_MAX_ACTEURS * 5;
+
     enum class Camp : int { A = 0, B = 1 };
     enum class Genre : int { Joueur = 0, Coequipier = 1, Ballon = 2 };
     enum class Etat : int { Libre = 0, EnPrison = 1, EnVol = 2 };
@@ -32,6 +36,14 @@ namespace recre
         // Fait avancer la partie d'un pas de temps fixe.
         // 'cibleRattrape' : la cible rattrape-t-elle le ballon au bon moment ?
         void Pas(bool cibleRattrape);
+
+        // Ecrit l'etat dans 'tampon'. Retourne le nombre d'octets ecrits,
+        // ou 0 si 'capacite' est trop petite.
+        int  Sauvegarder(unsigned char* tampon, int capacite) const;
+
+        // Relit un etat. Retourne false (et ne change rien) si la version est
+        // inconnue, si les donnees sont tronquees ou invalides.
+        bool Charger(const unsigned char* tampon, int taille);
 
         int   NbLibres(Camp c) const;
         bool  EstTerminee() const;
